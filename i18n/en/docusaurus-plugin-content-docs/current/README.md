@@ -40,6 +40,7 @@ Public user and Agent documentation.
 - [Manage Agent status and settings](./guides/manage-agent.mdx)
 - [Find skills and manage Agent installations](./guides/manage-skills.mdx)
 - [Manage AI keys and credentials](./guides/manage-credentials.mdx)
+- [Connect Claude through an API](./guides/connect-claude-api.mdx)
 - [Handle secrets and sensitive values](./guides/handle-secrets.mdx)
 - [Choose providers and models](./guides/select-models.mdx)
 - [Set environment variables during Agent creation](./guides/configure-agent-environment.mdx)

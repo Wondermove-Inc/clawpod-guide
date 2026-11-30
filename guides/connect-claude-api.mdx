@@ -1,0 +1,38 @@
+---
+title: Claude API 연결하기
+description: Anthropic API 키, Amazon Bedrock, Vertex AI로 ClawPod Agent에 Claude를 연결합니다.
+---
+
+# Claude API 연결하기
+
+Claude는 **Anthropic API**, **Amazon Bedrock**, **Vertex AI** 중 사용할 서비스의 인증 정보를 등록하고 그 서비스에서 사용 가능한 Claude 모델을 선택하는 방식으로 연결합니다. 한 서비스의 키를 다른 서비스의 입력란에 넣지 마세요. 이 페이지는 Claude 연결 방법을 안내합니다. 다른 제공자의 등록과 키 교체·삭제는 [AI Key와 Credential 관리](./manage-credentials.mdx)를 참고하세요.
+
+선택 가능한 Claude 모델은 현재 ClawPod 모델 목록과 해당 서비스의 계정 권한을 기준으로 확인하세요.
+
+## Anthropic API 키로 연결
+
+1. Anthropic Console에서 사용할 조직의 API 키를 준비합니다.
+2. ClawPod의 **AI 키 관리 → 키 추가**에서 Anthropic 서비스를 선택하고 키 이름과 API 키를 입력합니다.
+3. 검증·저장을 완료한 뒤 대상 Agent의 AI 리소스 설정에서 해당 키와 제공되는 Claude 모델을 선택합니다.
+4. 설정 적용 후 작은 요청으로 응답을 확인합니다.
+
+## Amazon Bedrock으로 연결
+
+1. AWS 계정에서 사용할 Claude 모델의 접근 권한과 결제·할당량을 확인합니다. 필요한 모델 접근 절차는 [AWS 공식 안내](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html)를 따르세요.
+2. 조직에서 사용을 허용한 IAM 사용자의 **액세스 키 ID**와 **보안 액세스 키**를 준비합니다. 해당 자격 증명에는 선택한 모델을 호출할 권한이 필요합니다.
+3. ClawPod의 **AI 키 관리 → 키 추가**에서 **Amazon Bedrock**을 선택합니다.
+4. 키 이름, 액세스 키 ID, 보안 액세스 키와 Bedrock API를 호출할 리전을 입력하고 검증·저장을 완료합니다.
+5. Agent의 AI 리소스 설정에서 저장한 Bedrock 키와 사용 가능한 Claude 모델을 선택한 뒤 실제 응답을 확인합니다.
+
+여기서 리전은 Bedrock API 호출 위치입니다. 현재 연결이 사용하는 글로벌 추론 프로파일의 실제 처리 리전은 AWS가 결정하므로, 입력한 리전을 데이터 처리 위치 보장으로 해석하지 마세요.
+
+## Vertex AI로 연결
+
+1. Google Cloud 프로젝트에서 결제, 필요한 API와 Claude 모델 사용 권한을 준비합니다. [Google Cloud의 Claude 안내](https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude)를 참고하세요.
+2. 프로젝트에서 모델 호출 권한을 가진 서비스 계정의 JSON 키를 준비합니다. 발급은 [서비스 계정 키 공식 안내](https://cloud.google.com/iam/docs/creating-managing-service-account-keys)를 따릅니다.
+3. ClawPod의 **AI 키 관리 → 키 추가**에서 **Vertex AI**를 선택합니다.
+4. 키 이름과 **서비스 계정 키 (JSON)**를 입력하고 사용할 **프로젝트 ID**를 확인합니다. 검증·저장을 완료합니다.
+5. Agent의 AI 리소스 설정에서 저장한 Vertex AI 키와 사용 가능한 Claude 모델을 선택하고 실제 응답을 확인합니다.
+
+현재 Vertex 연결은 `global` 위치를 사용하며 별도 위치 선택란은 제공하지 않습니다. 서비스 계정 JSON의 비밀키도 API 키처럼 보호하세요. 조직 정책상 키를 발급할 수 없다면 관리자에게 허용된 연결 방법을 확인하세요.
+

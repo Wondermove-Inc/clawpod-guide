@@ -45,6 +45,7 @@ Agent라면 작업·설명 전에 [AGENTS.md](./AGENTS.md)를 먼저 읽어 현�
 - [Agent 상태와 설정 관리하기](./guides/manage-agent.mdx)
 - [스킬 찾기와 Agent 설치 관리](./guides/manage-skills.mdx)
 - [AI Key와 Credential 관리](./guides/manage-credentials.mdx)
+- [Claude API 연결하기](./guides/connect-claude-api.mdx)
 - [Secret과 민감한 값 다루기](./guides/handle-secrets.mdx)
 - [Provider와 model 선택](./guides/select-models.mdx)
 - [Agent 생성 시 환경 변수 설정](./guides/configure-agent-environment.mdx)
