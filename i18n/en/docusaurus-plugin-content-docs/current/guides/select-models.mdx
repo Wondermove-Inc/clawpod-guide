@@ -13,17 +13,18 @@ Agent creation and settings support **main**, **sub**, **fallback**, and **heart
 
 | Provider | Credential | Model selection |
 | --- | --- | --- |
-| Anthropic | API key or setup token | Standard selector; Agent binding accepts API keys only |
+| Anthropic | API key | Claude API model selection |
+| Amazon Bedrock | AWS access key ID, secret access key, region | Select models available through the service |
+| Vertex AI | Service account key JSON, project ID | Select models available through the service |
 | OpenAI | API key | Standard selector |
-| OpenAI Codex | ChatGPT sign-in or `auth.json` | Standard selector; subscription candidates depend on catalog status |
 | Google Gemini | API key | Standard selector |
 | OpenRouter | API key | Catalog models can appear in the standard selector |
 | Local LLM (Ollama) | Server URL and model | Models can be assigned to roles after a connection test; no API key support |
 | OpenAI-compatible | Server URL, model, optional API key | Models can be assigned to roles after a connection test |
 
-The Credential dialog has six service choices: Anthropic, OpenAI, OpenAI Codex, Google, OpenRouter, and Local LLM. Local LLM distinguishes Ollama from OpenAI-compatible servers, giving seven runtime provider identifiers. The hosted selector uses the first five hosted providers.
+Bedrock uses AWS access keys and a region; Vertex AI uses service account JSON and a project ID. Check the current screen for available providers and models.
 
-See [provider API keys](./manage-credentials.mdx#obtain-provider-api-keys) or [Codex ChatGPT sign-in](./manage-credentials.mdx#connect-openai-codex-with-chatgpt-sign-in). Sign in through the Portal or register an existing `auth.json`. Follow each service's terms.
+Follow [AI key and cloud credential management](./manage-credentials.mdx). For Claude, see [Anthropic API, Bedrock, and Vertex AI connections](./manage-credentials.mdx#claude-api-connection-methods).
 
 ## Available models
 
