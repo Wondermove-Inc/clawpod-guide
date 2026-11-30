@@ -46,6 +46,7 @@
           "guides/manage-agent",
           "guides/manage-skills",
           "guides/manage-credentials",
+          "guides/connect-claude-api",
           "guides/handle-secrets",
           "guides/select-models",
           "guides/configure-agent-environment",
