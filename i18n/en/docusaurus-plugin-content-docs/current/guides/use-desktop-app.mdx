@@ -1,0 +1,79 @@
+---
+title: Use the ClawPod desktop app
+description: Install the ClawPod desktop app on Mac or Windows and use notifications, downloads, automatic updates, and the Claude and Codex connection.
+---
+
+# Use the ClawPod desktop app
+
+The ClawPod desktop app lets you use ClawPod in its own window instead of a browser tab. When you close the window, the app stays in the tray (the menu bar on macOS) to receive chat notifications, and it can connect Claude Code, the Claude app, and Codex on your computer to ClawPod.
+
+## Before you start
+
+- Mac: Apple Silicon, macOS 14 or later
+- Windows: x64
+- A ClawPod account
+
+## Install
+
+1. On the ClawPod sign-in screen, under <strong><span data-ui-label="login.downloadDesktopSection">Download desktop app</span></strong>, select <strong><span data-ui-label="login.downloadDesktopMac">Download for Mac</span></strong> or <strong><span data-ui-label="login.downloadDesktopWindows">Download for Windows</span></strong>.
+2. Install from the downloaded file. On a Mac, move the app to the **Applications** folder. If it runs from the Downloads folder, start at login, automatic updates, and the Claude and Codex connection are unavailable.
+3. When the app starts, an icon appears in the tray (menu bar) without a window. Select it to open the ClawPod list.
+
+## Open ClawPod and sign in
+
+Select **ClawPod Cloud** (marked **Official**), the first item in the list, to open a window, then sign in as usual. Each item keeps its own sign-in.
+
+If your company uses a different ClawPod address, select **Add ClawPod** and enter the **Address** and an optional **Name**. Names can be up to 60 characters and must be unique in the list. Deleting an item closes its windows and removes its sign-in data from this device; nothing changes on the ClawPod side.
+
+- Each item opens in its own window, and the app remembers each window's position and size.
+- `Ctrl/⌘+Shift+M` switches to a small phone-size window, and `Ctrl/⌘+Shift+T` keeps the window on top.
+- Links outside the ClawPod address open in your default browser.
+- Files dragged from File Explorer or Finder onto the chat are attached.
+
+## Tray and start at login
+
+Closing the last window leaves the app in the tray. To quit completely, choose **Quit ClawPod** in the tray menu or the list.
+
+To start the app when you sign in to your computer, turn on **Open at Login** at the bottom of the list. It is off by default. On a Mac, System Settings may ask you to allow it.
+
+## Chat notifications
+
+When the app window is not in front, a message in a chat room you participate in and have not muted shows an OS notification. Selecting it brings the window forward and opens that chat room. On Windows, select the notification while it is still on screen to go to the room.
+
+## Downloads
+
+Downloaded files are saved to the Downloads folder with their original names by default. The bar at the bottom of the window lets you open the file or show it in its folder, and it disappears 10 seconds after the download finishes. Use the download button in the list or **Downloads…** in the tray menu to see recent downloads, change the **Save to**, or turn on **Ask where to save each file**.
+
+## Automatic updates
+
+The app checks for new versions automatically but never installs one until you choose to.
+
+1. When a new version is available, the tray icon shows a dot and the list shows an update banner.
+2. Select **Update** to download the new version and verify its signature.
+3. Select **Restart Now** to close open windows and restart on the new version, or **Later** to apply it when you quit ClawPod.
+
+You can also check right away with **Check for Updates…** in the tray menu. If you use version 0.1.12 or earlier, download and install the new version once from the sign-in screen; automatic updates work from then on.
+
+## Connect Claude and Codex
+
+Connecting AI tools on your computer through the desktop app lets you manage Agents and hand off work from those tools. For what you can do after connecting, see [Use ClawPod from external AI tools](./use-clawpod-mcp.mdx).
+
+1. In the ClawPod list, select the connect (plug) button on the item to connect.
+2. In **Connect Claude and Codex**, sign in, then select **Connect** for each tool.
+   - **Claude Code**: the `claude` command must be installed.
+   - **Claude app**: quit and reopen the Claude app after connecting.
+   - **Codex app and CLI**: the `codex` command or the Codex app must be installed.
+3. Use ClawPod features in the connected tool. The connection keeps working while the desktop app is running, even with no window open.
+
+If a tool cannot be found, it shows **Not found**. To disconnect, select **Disconnect** on the same screen. Signing out or deleting the ClawPod item also removes the connections the app added. The Claude app's Bedrock and Vertex modes are not supported.
+
+## Troubleshooting and removal
+
+| Symptom | What to check |
+| --- | --- |
+| Open at Login cannot be turned on (Mac) | Move the app to the Applications folder and start it again. |
+| “This ClawPod does not support app connections yet” | The connected ClawPod does not support this feature yet. Ask your administrator. |
+| Local network permission prompt on Mac | Allow ClawPod in System Settings → Privacy & Security → Local Network. |
+| The microphone does not work | Check that the address is https and that you registered the final address after any redirect. |
+
+On a Mac, turn off **Open at Login** before deleting the app. If ClawPod still appears in the login items in System Settings after deletion, remove it there.

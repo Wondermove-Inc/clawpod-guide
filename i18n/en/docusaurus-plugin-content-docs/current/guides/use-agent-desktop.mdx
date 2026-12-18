@@ -5,7 +5,7 @@ description: "Use the running Agent Dashboard, VNC Desktop, and read-only conver
 
 # View Agent Desktop and conversations
 
-OpenClaw Dashboard requires a `running` Agent. Desktop requires a full-image Agent. `clawpod/agent-lite` has no Chromium, GUI desktop, or VNC/noVNC; confirm a Desktop-capable environment with your administrator [before creation](./create-agent.mdx) for GUI tasks. The standard creation form does not provide a full/lite image selection procedure.
+OpenClaw Dashboard requires a `running` Agent. Desktop requires an Agent whose work environment is <strong><span data-ui-label="adminV2.agents.environment.full.title">With computer</span></strong>. A <strong><span data-ui-label="adminV2.agents.environment.lite.title">Without computer</span></strong> Agent has no virtual desktop, so the Remote PC section is not shown. For GUI tasks, choose With computer [when creating the Agent](./create-agent.mdx#resources-and-secrets) or [change its work environment](./manage-agent.mdx#change-the-work-environment).
 
 Agent details may show Desktop, Dashboard, and Conversations. These expose the Agent's environment and conversation data, so access only the Agents needed for your work.
 
@@ -19,7 +19,7 @@ The Portal proxy supplies the Gateway token server-side; users do not enter it. 
 
 ## Desktop
 
-1. In a running full-image Agent, open <strong><span data-ui-label="adminV2.agents.detail.sections.computer.title">Remote PC</span></strong>.
+1. In a running With computer Agent, open <strong><span data-ui-label="adminV2.agents.detail.sections.computer.title">Remote PC</span></strong>.
 2. Open the password-status icon in the PC view. If the state is <strong><span data-ui-label="vncDesktop.passwordNotSet">Password: Not set</span></strong>, select <strong><span data-ui-label="vncDesktop.setPassword">Set Password</span></strong>, enter a password, and <strong><span data-ui-label="common.save">Save</span></strong>.
 3. If it is <strong><span data-ui-label="vncDesktop.passwordSet">Password: Set</span></strong>, use <strong><span data-ui-label="vncDesktop.change">Change</span></strong> to replace it. If permitted and <strong><span data-ui-label="common.remove">Remove</span></strong> is available, confirm to request password removal. Check the result and reconnection state.
 4. Changing the password starts an Agent restart. The viewer loads a new connection after about eight seconds.

@@ -22,6 +22,7 @@ description: Portal에서 Agent의 상태를 확인하고, 실행을 제어하�
 - 원격 에이전트 PC 제어
 - ClawPod 연결
 - AI 리소스 설정
+- 작업 환경
 - 채팅 모니터링
 - 지표
 - 설정
@@ -39,9 +40,23 @@ Agent 상세 화면 하단의 제어에서 상태에 맞는 작업을 선택합�
 
 이 작업에는 Agent 수정 권한이 필요합니다. 실행 중인 작업이나 대화에 영향이 있을 수 있으므로, 운영 Agent는 Room에 공지하고 현재 작업이 끝났는지 확인한 뒤 중지 또는 재시작하세요.
 
-## 4. 설정 또는 Credential을 바꾼 뒤
+## 4. 작업 환경 바꾸기
 
-`SOUL.md`는 Agent에게 직접 수정을 요청하거나 Portal에서 저장할 수 있습니다. 직접 수정이 가능한 환경에서는 SOUL.md만 저장할 때 재시작이 필요하지 않습니다. 적용 대기 또는 이전 환경의 재시작 안내가 있으면 상태를 확인하고, 저장된 파일과 새 대화로 반영을 검증하세요. AI 연결이나 실행 환경 변경의 재시작 필요성은 해당 화면의 안내를 따르세요.
+Agent를 만든 뒤에도 가상 데스크톱 사용 여부를 바꿀 수 있습니다. 각 환경의 차이는 [Agent 만들기](./create-agent.mdx#3-resource와-secret-설정)를 참고하세요.
+
+1. Agent 상세에서 <strong><span data-ui-label="adminV2.agents.detail.sections.environment.title">작업 환경</span></strong> 섹션을 엽니다.
+2. <strong><span data-ui-label="adminV2.agents.environment.full.title">컴퓨터 포함</span></strong> 또는 <strong><span data-ui-label="adminV2.agents.environment.lite.title">컴퓨터 미포함</span></strong>을 선택합니다. 지금 쓰는 환경에는 <strong><span data-ui-label="adminV2.agents.environment.current">현재</span></strong>가 표시됩니다.
+3. Agent 상태에 따라 저장합니다.
+   - 중지된 Agent: <strong><span data-ui-label="common.save">저장</span></strong>을 선택합니다. 다음에 시작할 때 새 환경으로 실행됩니다.
+   - 실행 중인 Agent: <strong><span data-ui-label="adminV2.agents.environment.restart">변경 후 다시 시작</span></strong>을 선택합니다. 다시 시작하면 진행 중인 작업이 중단되므로 Room에 알리고 저장하지 않은 작업을 먼저 정리하세요.
+
+이 작업에는 Agent 수정 권한이 필요하고, 실행 중인 Agent를 바꾸려면 시작·중지 권한도 필요합니다. 컴퓨터 미포함으로 바꾸면 원격 PC 화면은 더 이상 사용할 수 없지만, 연결한 개인 컴퓨터는 유지됩니다. 사용자 지정 실행 자원 설정, 인증 정보, 작업 공간의 파일은 그대로 유지됩니다.
+
+변경이 실패하면 화면의 안내에 따라 현재 상태를 확인한 뒤 다시 시도하세요. 상태를 확인할 수 없다는 안내가 나오면 관리자에게 실행 중인 Agent의 확인을 요청합니다.
+
+## 5. 설정 또는 Credential을 바꾼 뒤
+
+`SOUL.md`, `AGENTS.md` 같은 지침 파일은 Agent에게 직접 수정을 요청하거나 [Portal에서 편집](./configure-agent-workspace-files.mdx#portal에서-편집하기)할 수 있으며, 저장할 때 재시작이 필요하지 않습니다. 적용 대기 또는 이전 환경의 재시작 안내가 있으면 상태를 확인하고, 저장된 파일과 새 대화로 반영을 검증하세요. AI 연결이나 실행 환경 변경의 재시작 필요성은 해당 화면의 안내를 따르세요.
 
 권장 순서:
 
@@ -51,7 +66,7 @@ Agent 상세 화면 하단의 제어에서 상태에 맞는 작업을 선택합�
 4. Agent 상태와 Room의 작은 요청으로 정상 반영을 확인합니다.
 5. Logs와 Metrics에 오류가 없는지 확인합니다.
 
-## 5. 삭제 전 확인
+## 6. 삭제 전 확인
 
 **해고** 또는 삭제 작업은 되돌릴 수 없는 운영 변경일 수 있습니다. 삭제 전에는 다음을 확인하세요.
 

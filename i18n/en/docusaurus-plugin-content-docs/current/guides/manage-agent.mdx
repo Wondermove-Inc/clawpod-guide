@@ -11,7 +11,7 @@ Available controls and detail sections vary by permissions and Agent status.
 
 Select **Admin → Management → Agents**, find the target card, and open **View details**. Check whether it is running, stopped, or in error before acting.
 
-Depending on the Agent, details may show Remote Agent PC Control, ClawPod Connection, AI Resource Settings, Chat Monitoring, Metrics, Config, and Logs. Check AI Resource Settings, Config, and Logs before restarting. Confirm the intended organization, model, credential, and workspace and distinguish recent errors from configuration issues.
+Depending on the Agent, details may show Remote Agent PC Control, ClawPod Connection, AI Resource Settings, Work environment, Chat Monitoring, Metrics, Config, and Logs. Check AI Resource Settings, Config, and Logs before restarting. Confirm the intended organization, model, credential, and workspace and distinguish recent errors from configuration issues.
 
 ## Start, stop, and restart
 
@@ -23,9 +23,23 @@ Use the controls at the bottom of Agent details:
 
 These require Agent update permission and can affect running work or conversations. Notify the Room and confirm current work has ended before stopping or restarting an operational Agent.
 
+## Change the work environment
+
+You can switch whether an Agent uses a virtual desktop after it is created. For the difference between the environments, see [Create an Agent](./create-agent.mdx#resources-and-secrets).
+
+1. In Agent details, open <strong><span data-ui-label="adminV2.agents.detail.sections.environment.title">Work environment</span></strong>.
+2. Choose <strong><span data-ui-label="adminV2.agents.environment.full.title">With computer</span></strong> or <strong><span data-ui-label="adminV2.agents.environment.lite.title">Without computer</span></strong>. The environment in use is marked <strong><span data-ui-label="adminV2.agents.environment.current">Current</span></strong>.
+3. Save according to the Agent's status.
+   - Stopped Agent: select <strong><span data-ui-label="common.save">Save</span></strong>. The Agent runs in the new environment the next time it starts.
+   - Running Agent: select <strong><span data-ui-label="adminV2.agents.environment.restart">Change and restart</span></strong>. Restarting interrupts work in progress, so notify the Room and wrap up unsaved work first.
+
+This requires Agent update permission; changing a running Agent also requires start and stop permission. Switching to Without computer removes the Remote PC view, but linked personal computers stay connected. Custom resource settings, credentials, and workspace files are kept.
+
+If the change fails, check the current state as the screen suggests and try again. If the screen says recovery could not be verified, ask an administrator to check the running Agent.
+
 ## After configuration or credential changes
 
-Ask the Agent to edit `SOUL.md` directly or save it in the Portal. Saving only SOUL.md requires no restart in environments that support direct editing. Check pending delivery or restart guidance in older environments, then verify the saved file and a fresh conversation. Follow the relevant screen for restart requirements after connection or environment changes.
+Instruction files such as `SOUL.md` and `AGENTS.md` can be edited by the Agent on request or [in the Portal](./configure-agent-workspace-files.mdx#edit-in-the-portal); saving them requires no restart. Check pending delivery or restart guidance in older environments, then verify the saved file and a fresh conversation. Follow the relevant screen for restart requirements after connection or environment changes.
 
 1. Identify the setting and affected Agents.
 2. Save at a safe time.

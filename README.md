@@ -15,6 +15,7 @@ Agent라면 작업·설명 전에 [AGENTS.md](./AGENTS.md)를 먼저 읽어 현�
 - [Portal 메뉴와 가이드 찾기](./help/portal-feature-map.mdx)
 - [가입, 로그인, 계정 복구](./guides/start-account.mdx)
 - [조직 초대 수락하기](./guides/accept-organization-invite.mdx)
+- [ClawPod 데스크톱 앱 사용하기](./guides/use-desktop-app.mdx)
 - [첫 Agent 만들기](./start/first-agent.mdx)
 - [Agent란 무엇인가요?](./concepts/agent.mdx)
 
@@ -36,6 +37,7 @@ Agent라면 작업·설명 전에 [AGENTS.md](./AGENTS.md)를 먼저 읽어 현�
 - [파일 형식과 Agent artifact](./guides/file-formats-and-artifacts.mdx)
 - [Agent에게 Browser와 CLI 작업 요청하기](./guides/use-browser-and-cli.mdx)
 - [Agent Desktop과 대화 기록 보기](./guides/use-agent-desktop.mdx)
+- [내 컴퓨터를 Agent에 연결하기](./guides/connect-computers.mdx)
 - [Tasks와 Milestone으로 작업 추적](./guides/use-tasks-and-milestones.mdx)
 - [회의록 만들기와 관리](./guides/use-meeting-minutes.mdx)
 
@@ -83,6 +85,7 @@ Agent라면 작업·설명 전에 [AGENTS.md](./AGENTS.md)를 먼저 읽어 현�
 - [계정과 조직 관리](./capabilities/governance-and-settings.mdx)
 - [조직 만들기와 멤버·Agent 관리](./guides/manage-organization.mdx)
 - [IAM, Policy, Role 관리](./guides/manage-iam.mdx)
+- [Agent 가드레일 설정하기](./guides/manage-guardrails.mdx)
 - [테넌트 공지 관리](./guides/manage-announcements.mdx)
 - [Audit Log 확인과 내보내기](./guides/use-audit-log.mdx)
 - [분석 요약과 LLM 사용 비용 확인](./guides/use-analytics.mdx)

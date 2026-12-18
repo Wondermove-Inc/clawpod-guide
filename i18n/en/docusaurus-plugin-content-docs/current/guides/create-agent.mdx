@@ -1,6 +1,6 @@
 ---
 title: "Create an Agent and review its configuration"
-description: "Review persona, instructions, resources, and connections before creation."
+description: "Review persona, instructions, work environment, resources, and connections before creation."
 ---
 
 # Create an Agent and review its configuration
@@ -22,7 +22,14 @@ Specify goals, permitted information, prohibited behavior, uncertainty handling,
 
 ## Resources and secrets
 
-Before creation, check with an administrator if the work needs browser, desktop, or document tools. Lightweight Agents lack GUI desktop and some tools. Ordinary users create with the provided defaults rather than directly changing the environment. Explain additional tool needs to the administrator. Resources can affect usage limits and costs.
+In the <strong><span data-ui-label="adminV2.agents.wizard.steps.models">AI models &amp; work environment</span></strong> step, choose a <strong><span data-ui-label="adminV2.agents.environment.title">Work environment</span></strong>. The default is With computer.
+
+| Work environment | What the Agent can do |
+| --- | --- |
+| <strong><span data-ui-label="adminV2.agents.environment.full.title">With computer</span></strong> | Uses a browser and apps on a virtual desktop. You can watch and control its work in the [Remote PC](./use-agent-desktop.mdx#desktop) view of Agent details. |
+| <strong><span data-ui-label="adminV2.agents.environment.lite.title">Without computer</span></strong> | Chats and runs commands without a desktop. It can still work with web pages through a browser without a screen, but has no Remote PC view or GUI apps. |
+
+An environment that is currently unavailable cannot be selected, and <strong><span data-ui-label="adminV2.agents.environment.unavailable">Some environments are unavailable.</span></strong> is shown. You can change the work environment after creation in [Change the work environment](./manage-agent.mdx#change-the-work-environment). Resources can affect usage limits and costs.
 
 In the creation form, review role-specific models and provider authentication in the AI model settings, then configure required connections in service authentication. Use only the purpose-specific authentication inputs in [handling secrets](./handle-secrets.mdx). Do not copy sensitive values into unrelated creation fields, Chat, templates, or documentation. For non-sensitive custom settings, follow [environment variables](./configure-agent-environment.mdx).
 

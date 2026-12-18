@@ -1,0 +1,123 @@
+---
+title: Set Agent guardrails
+description: Set the principles and the block or approval rules Agents follow at the tenant, organization, and Agent level, and handle approval requests and change proposals in chat rooms.
+---
+
+# Set Agent guardrails
+
+Guardrails are principles and rules an Agent cannot change by itself. When an administrator sets them for a tenant, an organization, or a single Agent, the Agent either does not perform the matching work or asks a person for approval in the chat room before running it.
+
+## Before you start
+
+| Level | Applies to | Who can edit |
+| --- | --- | --- |
+| Tenant | Every Agent in the tenant | Tenant administrators and above |
+| Organization | Agents in that organization | Organization update permission |
+| Agent | That Agent only | Agent update permission |
+
+The organization admin role alone does not allow editing organization guardrails; organization update permission is required. Without permission, the editor is read-only. Guardrails are always on; there is no switch to enable them.
+
+## Open the guardrail editor
+
+- **Tenant**: open <strong><span data-ui-label="navGroup.security">Security</span> → <span data-ui-label="adminV2.guardrails.title">Guardrails</span></strong>. This menu is shown to tenant administrators and above.
+- **Organization**: open the organization in <strong><span data-ui-label="nav.organizations">Organization</span></strong> and select <strong><span data-ui-label="adminV2.guardrails.card.edit">Edit</span></strong> on the <strong><span data-ui-label="adminV2.guardrails.title">Guardrails</span></strong> card.
+- **Agent**: open the Agent's details in <strong><span data-ui-label="nav.agents">Agent</span></strong> and expand <strong><span data-ui-label="adminV2.agents.detail.sections.guardrails.title">Guardrails</span></strong>.
+
+The editor has <strong><span data-ui-label="adminV2.guardrails.principles">Principles</span></strong>, <strong><span data-ui-label="adminV2.guardrails.rules">Rules</span></strong>, <strong><span data-ui-label="adminV2.guardrails.approvers">Common approvers</span></strong>, and <strong><span data-ui-label="adminV2.guardrails.records">Records</span></strong> tabs. Items set at a higher level appear as folded lines.
+
+## Write principles
+
+Principles are short instructions the Agent follows while working. Write one action per sentence, for example: “Prepare payments and transfers, but get approval before executing them.”
+
+1. On the <strong><span data-ui-label="adminV2.guardrails.principles">Principles</span></strong> tab, select <strong><span data-ui-label="adminV2.guardrails.addPrinciple">Add principle</span></strong>.
+2. Enter the principle and save.
+
+Principles from the tenant, organizations, and the Agent are combined and given to the Agent. Shorter principles are followed more reliably. Principles are guidance; use rules for work that must be stopped.
+
+## Create a rule
+
+1. On the <strong><span data-ui-label="adminV2.guardrails.rules">Rules</span></strong> tab, select <strong><span data-ui-label="adminV2.guardrails.addRule">Add rule</span></strong>.
+2. In <strong><span data-ui-label="adminV2.guardrails.dialog.kind">What it matches</span></strong>, choose what the rule matches and enter the values.
+3. In <strong><span data-ui-label="adminV2.guardrails.dialog.how">How</span></strong>, choose the action to catch.
+4. In <strong><span data-ui-label="adminV2.guardrails.dialog.action">Action</span></strong>, choose <strong><span data-ui-label="adminV2.guardrails.dialog.actions.block">Block</span></strong> or <strong><span data-ui-label="adminV2.guardrails.dialog.actions.requireApproval">Ask for approval</span></strong>.
+5. Check what the rule catches in <strong><span data-ui-label="adminV2.guardrails.dialog.preview.title">Rule preview</span></strong>, then save.
+
+| What it matches | Example |
+| --- | --- |
+| <span data-ui-label="adminV2.guardrails.dialog.kinds.paths">Files and folders</span> | Reading or changing files under a path |
+| <span data-ui-label="adminV2.guardrails.dialog.kinds.hosts">Sites and domains</span> | Opening web pages on a domain |
+| <span data-ui-label="adminV2.guardrails.dialog.kinds.hostsNotIn">Outside domains</span> | Sending to addresses outside allowed domains |
+| <span data-ui-label="adminV2.guardrails.dialog.kinds.command">Command</span> | Running commands that contain a phrase |
+| <span data-ui-label="adminV2.guardrails.dialog.kinds.content">Personal data and phrases</span> | Patterns or phrases such as resident registration, card, or mobile numbers |
+| <span data-ui-label="adminV2.guardrails.dialog.kinds.tools">Abilities and connected services</span> | Creating scheduled tasks, sending messages, or features of connected services |
+
+The screen explains what each kind cannot catch. For example, a file rule does not catch files opened through shell commands, so add a command rule for the same path too.
+
+Under <strong><span data-ui-label="adminV2.guardrails.dialog.details">Details</span></strong>, you can change the rule name, the reason shown to the Agent, and the approval <strong><span data-ui-label="adminV2.guardrails.dialog.wait">Wait</span></strong> (1–5 minutes, 3 by default).
+
+## Choose approvers
+
+An approval rule needs people who can allow it.
+
+- **Common approvers**: people on the <strong><span data-ui-label="adminV2.guardrails.approvers">Common approvers</span></strong> tab can allow approval requests from every Agent at that level. Common approvers set for the tenant cover every Agent in the tenant.
+- **Rule approvers**: each rule can name up to 10 approvers.
+
+A rule may leave its own approvers empty when a common approver exists at its level or above. If neither exists, the rule cannot be saved. Super administrators and the tenant's administrators can always allow requests.
+
+## When several levels apply
+
+- Rules from the tenant, organizations, and the Agent all apply together. A lower level cannot lift a block set at a higher level.
+- If a lower level adds an approval rule for work a higher level blocks, the work is blocked without asking. The preview tells you when this happens.
+- An Agent in several organizations follows the guardrails of all of them.
+
+Saved guardrails take effect without restarting the Agent. Rules apply from the Agent's next action and principles from its next response; taking effect can take around a minute. An Agent where the guardrails are not in force shows <strong><span data-ui-label="adminV2.guardrails.notApplied">Not in force on this agent</span></strong>.
+
+## Handle approval requests in a chat room
+
+When an approval rule matches, the Agent pauses and posts an approval card in the chat room where the request started. The card shows the <strong><span data-ui-label="chatV2.guardrailApproval.action">Action</span></strong>, the matching <strong><span data-ui-label="chatV2.guardrailApproval.rule">Rule</span></strong>, and the time left before automatic denial. In the sidebar, rooms with requests you can allow show <strong><span data-ui-label="chatV2.guardrailApproval.roomPill">Approval request</span></strong>.
+
+1. Review the card.
+2. Select <strong><span data-ui-label="chatV2.guardrailApproval.decide.allow">Allow</span></strong> or <strong><span data-ui-label="chatV2.guardrailApproval.decide.deny">Deny</span></strong>.
+
+- **Allow**: only super administrators, the tenant's administrators, and named approvers can allow.
+- **Deny**: anyone who can read the chat room can deny.
+- If no one decides within the wait time, the request is denied automatically. The Agent waits until a decision arrives.
+- If no one in the room can allow, the card shows <strong><span data-ui-label="chatV2.guardrailApproval.away">No approver is in this room</span></strong>, and you can use <strong><span data-ui-label="chatV2.guardrailApproval.invite">Invite an approver</span></strong>. Approvers cannot see a card in a private room until they are invited.
+- Work that runs without a chat room, such as a scheduled task, is denied immediately when it matches an approval rule.
+
+## Handle guardrail change proposals from the Agent
+
+While working, an Agent can propose changes to its own Agent-level guardrails. The proposal appears as a <strong><span data-ui-label="chatV2.guardrailProposal.card">Guardrail change proposal</span></strong> card in the chat room where the request started, with the principles or rules to change and the reason.
+
+1. Review the before and after content and the reason.
+2. Select <strong><span data-ui-label="chatV2.guardrailProposal.decide.accept">Accept</span></strong> or <strong><span data-ui-label="chatV2.guardrailProposal.decide.reject">Reject</span></strong>. If the proposal adds or changes an approval rule, choose its approvers when accepting.
+
+Only people with Agent update permission can accept or reject. Accepting applies the change the same way as saving in the Portal. A proposal expires after 7 days, and it can no longer be applied if that Agent's guardrails change in the meantime. The Agent does not propose changes to tenant or organization guardrails.
+
+## Check records
+
+The <strong><span data-ui-label="adminV2.guardrails.records">Records</span></strong> tab lists blocks, approval requests and results, guardrail edits, and change proposals and decisions. At the Agent level only recent records are shown; <strong><span data-ui-label="adminV2.guardrails.allRecords">See all</span></strong> opens the audit log. Viewing records requires audit log permission. See [Audit Log](./use-audit-log.mdx).
+
+## Limits
+
+| Item | Limit |
+| --- | --- |
+| Principles per level | 20, up to 500 characters each |
+| Rules per level | 50 |
+| Approvers per rule | 10 |
+| Common approvers per level | 20 |
+| Combined principles per Agent | 4,000 characters |
+
+If the combined guardrails become too long, the save is refused with a notice. Shorten principles or remove rules you no longer need.
+
+## Troubleshooting and undo
+
+| Symptom | What to check |
+| --- | --- |
+| Menu or Edit button is missing | Check the edit permission in the table above. Tenant guardrails appear only while a tenant is selected. |
+| Save asks for an approver | Add at least one common approver or rule approver. |
+| Someone else saved first | The latest content is loaded; apply your change again. |
+| A rule exists but no approval card appears | Check the preview for a higher-level block, and check whether the Agent shows that guardrails are not in force. |
+| An approval card is denied at once | Check whether the work ran without a chat room or the wait time ran out. |
+
+To undo a rule, edit or delete it on the same screen and save. Denied work does not run again, so ask the Agent to retry if needed.

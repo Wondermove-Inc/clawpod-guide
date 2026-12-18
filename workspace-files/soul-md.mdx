@@ -5,7 +5,7 @@ description: Agent의 역할, 말투, 행동 경계와 결과 기준을 SOUL.md�
 
 # SOUL.md 작성하기
 
-`SOUL.md`는 Agent의 역할, 말투와 판단 기준을 정하는 문서입니다. Agent에게 직접 수정·저장을 요청하거나, Portal의 **에이전트 → 대상 Agent → 성격과 지침 → 수정**에서 편집할 수 있습니다.
+`SOUL.md`는 Agent의 역할, 말투와 판단 기준을 정하는 문서입니다. Agent에게 직접 수정·저장을 요청하거나, Portal의 <strong><span data-ui-label="nav.agents">에이전트</span> → 대상 Agent → <span data-ui-label="adminV2.agents.detail.sections.persona.title">성격과 지침</span></strong>에서 편집할 수 있습니다.
 
 ## 에이전트에게 직접 수정 요청하기
 
@@ -15,7 +15,7 @@ description: Agent의 역할, 말투, 행동 경계와 결과 기준을 SOUL.md�
 
 수정 후에는 파일을 다시 읽어 저장된 내용과 변경 부분을 확인하도록 요청하세요. 새 대화에서 말투와 결과 형식도 확인합니다. 진행 중인 응답이 소급 변경되는 것은 아닙니다.
 
-직접 수정이 가능한 환경에서는 일반 재시작 뒤에도 작업 공간의 `SOUL.md`를 유지합니다. 다만 Portal에서 다시 저장하면 저장한 내용으로 파일 전체가 교체되므로, Agent가 수정한 최신 내용을 먼저 확인하세요. 읽기 전용 오류가 발생하면 대상 Agent의 환경과 쓰기 권한을 확인합니다.
+직접 수정이 가능한 환경에서는 일반 재시작 뒤에도 작업 공간의 `SOUL.md`를 유지합니다. Agent가 수정한 뒤 Portal에서도 편집한다면, 저장할 때 표시되는 충돌 안내를 참고해 Agent가 수정한 최신 내용을 먼저 확인하세요. 읽기 전용 오류가 발생하면 대상 Agent의 환경과 쓰기 권한을 확인합니다.
 
 ## 무엇을 넣으면 좋은가요?
 
@@ -58,17 +58,16 @@ frontmatter는 역할을 빠르게 식별하는 데 쓸 수 있지만, Agent 동
 
 ## Portal에서 수정하고 반영 확인하기
 
-1. Agent 상세에서 **성격과 지침** 카드를 펼치고 `SOUL.md` 미리보기를 읽습니다.
-2. <strong><span data-ui-label="common.edit">수정</span></strong>으로 필요한 부분만 수정합니다. Portal 편집 한도는 100,000자입니다.
-3. <strong><span data-ui-label="common.save">저장</span></strong>을 누르고 저장 성공 메시지를 확인합니다.
-4. 미리보기를 다시 열어 Security Policy와 Sub-Agent Delegation 섹션이 유지되거나 추가됐는지 확인합니다.
-5. 저장된 파일을 다시 읽고 새 대화에서 동작을 확인합니다. 적용 대기나 경고가 표시되면 Agent 상태와 전달 결과를 확인하세요.
+1. <strong><span data-ui-label="nav.agents">에이전트</span> → 대상 Agent → <span data-ui-label="adminV2.agents.detail.sections.persona.title">성격과 지침</span></strong> 섹션을 엽니다. Agent가 실행 중이어야 파일을 보고 수정할 수 있습니다.
+2. <strong><span data-ui-label="adminV2.agents.fileListTitle">파일</span></strong> 목록에서 `SOUL.md`를 고르고 필요한 부분만 수정합니다. Portal 편집 한도는 100,000자이며, `SOUL.md`는 비워 둘 수 없습니다.
+3. <strong><span data-ui-label="common.save">저장</span></strong>을 누르고 저장 성공 메시지를 확인합니다. 저장하기 전에 되돌리려면 <strong><span data-ui-label="common.reset">초기화</span></strong>를 선택합니다.
+4. 새 대화에서 동작을 확인합니다. 저장한 내용은 재시작 없이 다음 응답부터 사용됩니다.
 
-`SOUL.md` 저장 시 Security Policy와 Sub-Agent Delegation 지침이 유지·추가될 수 있습니다. 직접 수정이 가능한 환경에서는 SOUL.md만 저장할 때 재시작이 필요하지 않습니다. Agent가 중지돼 있거나 전달에 실패하면 적용 대기가 남을 수 있고, 이전 환경에서는 재시작이 필요할 수 있습니다. 저장 성공만으로 실제 반영 완료를 단정하지 마세요. 보안 섹션을 지우거나 secret 공개를 허용하는 지침으로 바꾸는 것은 지원되는 설정 방법이 아닙니다.
+파일을 연 뒤 Agent가 `SOUL.md`를 바꿨다면 저장할 때 충돌 안내가 표시됩니다. 다시 저장하면 내 내용으로 바뀌고, 초기화하면 Agent의 현재 내용을 불러옵니다. 보안 지침을 지우거나 secret 공개를 허용하는 지침으로 바꾸는 것은 지원되는 설정 방법이 아닙니다. 다른 파일의 편집 방법은 [Portal에서 편집하기](../guides/configure-agent-workspace-files.mdx#portal에서-편집하기)를 참고하세요.
 
 ## AI로 초안 다듬기
 
-편집기의 **AI로 편집**에서 Claude 또는 ChatGPT를 선택하면, 현재 `SOUL.md` 전체와 수정 요청 문구를 새 탭의 해당 서비스로 보냅니다. 외부 서비스에서 받은 결과는 자동 저장되지 않으므로, 내용을 검토한 뒤 필요한 부분만 직접 편집기에 반영하세요.
+Agent 생성 화면의 SOUL.md 편집기에 있는 **AI로 편집**에서 Claude 또는 ChatGPT를 선택하면, 현재 `SOUL.md` 전체와 수정 요청 문구를 새 탭의 해당 서비스로 보냅니다. 외부 서비스에서 받은 결과는 자동 저장되지 않으므로, 내용을 검토한 뒤 필요한 부분만 직접 편집기에 반영하세요.
 
 `SOUL.md`에 secret, 고객 원문, 개인정보, 내부 URL처럼 외부로 보내면 안 되는 내용을 넣었다면 이 기능을 사용하지 마세요. 이 기능은 외부 AI 계정의 약관·보존 정책을 따르며, ClawPod가 그 서비스의 데이터 처리나 응답을 통제하지 않습니다.
 

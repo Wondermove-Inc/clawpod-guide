@@ -7,7 +7,7 @@ description: Agent가 가진 tool을 늘리는 것이 아니라, 안전하고 �
 
 `TOOLS.md`는 Agent가 사용할 수 있는 tool의 local convention과 안전한 사용법을 적는 문서입니다. 새로운 tool을 설치하거나 권한을 부여하는 설정 파일은 아닙니다.
 
-ClawPod는 `TOOLS.md`가 비어 있으면 `mcporter` 호출법과 일부 A2A 기본 안내를 제공하고 첫 boot에 workspace로 복사합니다. filesystem·browser·memory tool의 사용법 전체를 기본 `TOOLS.md`가 안내하는 것은 아닙니다. 현재 Portal에는 직접 편집 UI가 확인되지 않았습니다.
+실행 중인 Agent에서는 [Portal로 직접 편집](../guides/configure-agent-workspace-files.mdx#portal에서-편집하기)할 수 있습니다.
 
 첫 boot 이후에는 workspace 초기화 marker가 staging 파일을 다시 복사하지 않습니다. 기본 `TOOLS.md`를 나중에 변경해야 한다면 이미 실행된 Agent의 workspace를 자동 덮어쓰기하지 말고, 승인된 migration과 실제 파일 확인 절차를 사용하세요.
 
