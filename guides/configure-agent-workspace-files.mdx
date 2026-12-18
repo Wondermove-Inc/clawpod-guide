@@ -20,13 +20,29 @@ Agent는 작업 공간의 지침과 기억을 업무에 활용할 수 있습니�
 
 | 파일 | 용도 | 관리 방법 |
 | --- | --- | --- |
-| `SOUL.md` | 역할, 말투, 행동 범위 | Agent에게 직접 수정·저장 요청 또는 <strong><span data-ui-label="nav.agents">에이전트</span> → 대상 Agent → 성격과 지침</strong>에서 편집·저장 |
-| `AGENTS.md` | 반복 업무의 지침과 기본 규칙 | Portal 직접 편집기가 없습니다. 허용된 작업 범위를 정해 Agent에게 요청합니다. |
-| `TOOLS.md` | 도구 사용 메모 | Portal 직접 편집기가 없습니다. 허용된 작업 범위를 정해 Agent에게 요청합니다. |
+| `SOUL.md` | 역할, 말투, 행동 범위 | Portal에서 편집하거나 Agent에게 수정 요청 |
+| `AGENTS.md` | 반복 업무의 지침과 팀원과의 협업 방식 | Portal에서 편집하거나 Agent에게 수정 요청 |
+| `TOOLS.md` | 도구를 언제, 어떻게 사용하는지 | Portal에서 편집하거나 Agent에게 수정 요청 |
+| `ORGANIZATIONS.md` | 함께 일하는 조직과 각 조직의 역할 | Portal에서 편집하거나 Agent에게 수정 요청 |
+| `WORKFLOW.md` | 반복 업무를 처리하는 순서와 절차 | Portal에서 편집하거나 Agent에게 수정 요청 |
 | `IDENTITY.md`, `USER.md` | Agent 소개와 협업 선호 | Agent의 파일 접근 권한과 조직 정책을 따릅니다. |
 | `MEMORY.md`, `memory/*.md` | 장기 결정과 일별·주제별 기록 | 보존·삭제 범위를 정해 Agent에게 요청합니다. |
 | `BOOTSTRAP.md` | 처음 사용하는 작업 공간의 초기 안내 | 초기 설정이 끝난 뒤 처리 방법은 [파일 안내](../workspace-files/bootstrap-and-identity.mdx)를 따릅니다. |
 | `HEARTBEAT.md` | 주기 점검의 짧은 지침 | 해당 Agent에서 주기 점검이 실행되는지 먼저 확인합니다. |
+
+## Portal에서 편집하기
+
+`SOUL.md`, `AGENTS.md`, `TOOLS.md`, `ORGANIZATIONS.md`, `WORKFLOW.md`는 Portal에서 직접 편집할 수 있습니다.
+
+1. <strong><span data-ui-label="nav.agents">에이전트</span> → 대상 Agent → <span data-ui-label="adminV2.agents.detail.sections.persona.title">성격과 지침</span></strong> 섹션을 엽니다.
+2. <strong><span data-ui-label="adminV2.agents.fileListTitle">파일</span></strong> 목록에서 편집할 파일을 고릅니다.
+3. 내용을 고친 뒤 저장합니다.
+
+- Agent가 실행 중이어야 파일을 보고 편집할 수 있습니다. 중지된 Agent에는 <strong><span data-ui-label="agentDetail.config.workspaceFiles.requiresRunning">에이전트를 시작하면 이 파일을 보고 수정할 수 있어요.</span></strong> 안내가 표시됩니다.
+- 저장한 내용은 Agent를 재시작하지 않아도 다음 응답부터 사용됩니다. 이미 진행 중인 응답은 바뀌지 않습니다.
+- 파일 하나는 100,000자까지 저장할 수 있으며, `SOUL.md`는 비워 둘 수 없습니다.
+- 편집에는 Agent 수정 권한이 필요합니다. 권한이 없으면 읽기 전용으로 표시됩니다.
+- 파일을 연 뒤 Agent가 같은 파일을 바꿨다면 저장할 때 충돌 안내가 표시됩니다. 다시 저장하면 내 내용으로 바뀌고, 초기화하면 Agent의 현재 내용을 불러옵니다. 어느 쪽이 맞는지 먼저 비교하세요.
 
 ## 에이전트에게 직접 수정 요청하기
 
@@ -36,34 +52,13 @@ Agent는 작업 공간의 지침과 기억을 업무에 활용할 수 있습니�
 
 수정 후에는 파일을 다시 읽어 저장된 내용과 변경 부분을 확인하도록 요청하세요. 새 대화에서 말투와 결과 형식도 확인합니다. 진행 중인 응답이 소급 변경되는 것은 아닙니다.
 
-직접 수정이 가능한 환경에서는 일반 재시작 뒤에도 작업 공간의 `SOUL.md`를 유지합니다. 다만 Portal에서 다시 저장하면 저장한 내용으로 파일 전체가 교체되므로, Agent가 수정한 최신 내용을 먼저 확인하세요. 읽기 전용 오류가 발생하면 대상 Agent의 환경과 쓰기 권한을 확인합니다.
-
-## Portal에서 SOUL.md 설정하기
-
-1. <strong><span data-ui-label="nav.agents">에이전트</span></strong>에서 대상 Agent를 엽니다.
-2. **성격과 지침** 카드를 펼친 뒤 `SOUL.md` 미리보기를 읽습니다.
-3. <strong><span data-ui-label="common.edit">수정</span></strong>으로 역할, 허용 범위, 금지 행동, 결과 형식을 수정합니다.
-4. <strong><span data-ui-label="common.save">저장</span></strong>을 선택하고 저장 성공 메시지를 확인합니다.
-5. 미리보기를 다시 열어 Security Policy와 Sub-Agent Delegation 섹션이 유지되거나 추가됐는지 확인합니다.
-6. 저장된 파일을 다시 읽고 새 대화에서 확인합니다. 적용 대기나 경고가 있으면 전달 결과를 확인한 뒤 반영 완료로 판단하세요.
-
-저장 시 기본 보안·작업 위임 지침이 유지되거나 보완될 수 있습니다. 직접 수정이 가능한 환경에서는 SOUL.md만 저장할 때 재시작이 필요하지 않습니다. 적용 대기가 있거나 이전 환경에서 재시작 안내가 표시되면 해당 상태를 확인하세요.
-
-### 추가 편집 도구가 표시되는 경우
-
-설정 카드에 **AI로 편집**과 **확장**이 표시될 수 있습니다. 이 버튼이 없는 환경에서는 위의 **수정 → 저장** 절차를 사용하세요. AI로 편집한 내용을 적용하려면 먼저 변경 내용과 기존 지침의 보존 여부를 검토하고, 저장 뒤에는 위와 같이 Agent 상태와 반영 결과를 확인합니다.
+직접 수정이 가능한 환경에서는 일반 재시작 뒤에도 작업 공간의 파일을 유지합니다. Agent가 파일을 고친 뒤 Portal에서도 편집한다면, 위의 충돌 안내를 참고해 Agent가 수정한 최신 내용을 먼저 확인하세요. 읽기 전용 오류가 발생하면 대상 Agent의 환경과 쓰기 권한을 확인합니다.
 
 ## AGENTS.md와 TOOLS.md는 어떻게 되나요?
 
-새 Agent에는 기본 운영 지침이 제공될 수 있습니다. `AGENTS.md`와 `TOOLS.md`는 작업 공간의 문서이며, Agent가 허용된 파일 도구로 읽거나 수정할 수 있습니다. 기본 규칙을 검토하고 필요한 부분만 변경하세요.
+새 Agent에는 기본 운영 지침이 제공될 수 있습니다. `AGENTS.md`와 `TOOLS.md`는 작업 공간의 문서이며, [Portal에서 편집](#portal에서-편집하기)하거나 Agent가 허용된 파일 도구로 읽고 수정할 수 있습니다. 기본 규칙을 검토하고 필요한 부분만 변경하세요.
 
-중요한 차이:
-
-- `SOUL.md`는 Agent가 직접 수정할 수 있는 작업 공간의 역할·행동 지침 파일이며, Portal에서도 저장할 수 있습니다.
-- `AGENTS.md`와 `TOOLS.md`는 첫 boot 이후 workspace에 있는 운영 문서입니다.
-- 현재 Portal Config는 `SOUL.md` 편집만 노출합니다. `AGENTS.md` 또는 `TOOLS.md` 편집을 고객에게 제공되는 Portal 절차라고 안내할 수 없습니다.
-
-운영 지침을 바꿔야 하는데 Portal에 편집 화면이 없다면, Agent에게 무분별하게 “모든 지침을 덮어써라”라고 요청하지 마세요. 변경 목적, 수정할 파일, 기존 규칙 보존, secret 금지, 검토자를 먼저 정하고 조직의 운영 담당자에게 변경 경로를 요청하세요.
+Agent에게 “모든 지침을 덮어써라”처럼 무분별하게 요청하지 마세요. 변경 목적, 수정할 파일, 보존할 기존 규칙, secret 금지, 검토자를 먼저 정한 뒤 변경합니다.
 
 ## 어떤 내용을 어디에 둘까요?
 
@@ -86,7 +81,7 @@ Agent에게 요청할 때는 대상 파일과 작업 범위를 명시하세요.
 
 > 장기적으로 유지할 팀 선호를 `MEMORY.md`에 한 줄로 정리해 주세요. credential, 개인식별정보, 고객 원문은 기록하지 마세요.
 
-이런 요청은 Agent가 필요한 파일을 읽고 쓰도록 유도할 수 있지만, tool policy와 Agent의 실제 권한이 허용해야 합니다. 사용자가 요청했다고 해서 파일 수정이 보장되는 것은 아니며, `AGENTS.md`·`TOOLS.md`·`MEMORY.md`는 현재 Portal에서 직접 검증할 수 없습니다. 중요한 변경은 조직의 운영 담당자가 제공하는 절차와 확인 산출물로 검토하세요.
+이런 요청은 Agent가 필요한 파일을 읽고 쓰도록 유도할 수 있지만, tool policy와 Agent의 실제 권한이 허용해야 합니다. 사용자가 요청했다고 해서 파일 수정이 보장되는 것은 아닙니다. Portal에서 편집할 수 있는 5개 파일은 [Portal에서 편집하기](#portal에서-편집하기)의 파일 목록에서 저장된 내용을 확인할 수 있지만, `MEMORY.md`는 현재 Portal에서 직접 확인할 수 없습니다. 중요한 변경은 조직의 운영 담당자가 제공하는 절차와 확인 산출물로 검토하세요.
 
 ## 확인 checklist
 

@@ -1,0 +1,57 @@
+---
+title: 내 컴퓨터를 Agent에 연결하기
+description: 개인 컴퓨터를 Agent에 연결해 그 컴퓨터에서 작업을 맡기고, 필요 없어진 연결을 제거합니다.
+---
+
+# 내 컴퓨터를 Agent에 연결하기
+
+Agent는 기본적으로 자신의 클라우드 PC에서 일합니다. 내 컴퓨터에 있는 파일이나 프로그램으로 작업해야 한다면, 그 컴퓨터를 Agent에 연결해 Agent가 그곳에서 작업하게 할 수 있습니다. 연결은 Agent별로 관리하며, 두 작업 환경(컴퓨터 포함·컴퓨터 미포함)에서 모두 사용할 수 있습니다.
+
+## 준비물
+
+- 연결할 컴퓨터: macOS(Apple Silicon), Windows(x64), Debian·Ubuntu(x64)
+- 컴퓨터 추가·제거 권한: 테넌트 관리자 이상 또는 Agent 수정 권한
+- 연결할 컴퓨터에 프로그램을 설치하고 Tailscale에 로그인할 수 있는 권한
+
+컴퓨터 목록은 채팅방을 볼 수 있는 사람 누구나 볼 수 있지만, <strong><span data-ui-label="chatV2.computers.add">컴퓨터 추가</span></strong>와 제거는 권한이 있는 사람에게만 표시됩니다.
+
+## 컴퓨터 목록 열기
+
+1. 대상 Agent가 참여한 채팅방을 엽니다.
+2. 오른쪽 도구에서 <strong><span data-ui-label="chatV2.tools.items.computer">컴퓨터</span></strong>를 선택하고 작업할 Agent를 고릅니다.
+3. <strong><span data-ui-label="chatV2.computers.linked">연결된 원격 컴퓨터</span></strong>에서 이미 연결된 컴퓨터와 온라인 상태를 확인합니다.
+
+## 컴퓨터 연결하기
+
+<strong><span data-ui-label="chatV2.computers.add">컴퓨터 추가</span></strong>를 선택하면 네 단계 안내가 열립니다. 단계마다 <strong><span data-ui-label="chatV2.computers.setup">에이전트와 설정하기</span></strong>를 선택하면 Agent에게 그 단계의 도움을 요청할 수 있습니다.
+
+1. **네트워크 연결**: Agent의 클라우드 PC와 연결할 컴퓨터를 같은 Tailscale 네트워크에 로그인합니다.
+   1. <strong><span data-ui-label="chatV2.computers.signIn">로그인 링크 받기</span></strong>로 클라우드 PC의 Tailscale 로그인을 마칩니다.
+   2. 연결할 컴퓨터에서도 같은 Tailscale 네트워크에 로그인합니다. Tailscale이 없으면 <strong><span data-ui-label="chatV2.computers.downloadTailscale">Tailscale 다운로드</span></strong>로 설치합니다.
+   3. <strong><span data-ui-label="chatV2.computers.confirmedNetwork">같은 네트워크에 로그인했어요</span></strong>를 선택합니다.
+2. **<span data-ui-label="chatV2.computers.install">ClawPod Node 설치</span>**: 연결할 컴퓨터의 운영체제와 CPU를 고르고 설치 파일을 받아 설치합니다. 이미 설치했다면 <strong><span data-ui-label="chatV2.computers.installed">설치했어요 · 연결 설정으로</span></strong>를 선택합니다.
+3. **<span data-ui-label="chatV2.computers.settings">Node에서 연결 시작</span>**: 연결할 컴퓨터에서 ClawPod Node를 열고 에이전트 연결에서 연결 추가를 선택합니다. 화면에 표시된 Gateway WebSocket URL과 <strong><span data-ui-label="chatV2.computers.credential">연결 인증값</span></strong>을 붙여넣고 연결을 시작합니다.
+4. **<span data-ui-label="chatV2.computers.approveTitle">기기 요청 승인</span>**: 도착한 기기 요청이 방금 연결한 컴퓨터인지 확인하고 <strong><span data-ui-label="chatV2.computers.confirm">방금 연결한 기기의 요청이 맞아요.</span></strong>를 선택한 뒤 <strong><span data-ui-label="chatV2.computers.approve">이 컴퓨터 연결 승인</span></strong>을 선택합니다.
+
+<strong><span data-ui-label="chatV2.computers.done">연결이 완료됐어요</span></strong>가 표시되면 컴퓨터 목록에서 온라인 상태를 확인합니다. 이제 채팅방에서 Agent에게 그 컴퓨터에서 할 작업을 요청할 수 있습니다.
+
+:::warning
+연결 인증값은 화면에 표시된 시각까지만 쓸 수 있습니다. 만료되면 <strong><span data-ui-label="chatV2.computers.renew">새 연결 인증값 발급</span></strong>으로 다시 받으세요. 연결 인증값과 URL은 채팅, 스크린샷, 문서에 올리지 마세요.
+:::
+
+## 컴퓨터 제거하기
+
+1. 컴퓨터 목록에서 제거할 컴퓨터의 삭제 버튼을 선택합니다.
+2. <strong><span data-ui-label="chatV2.computers.removeTitle">이 컴퓨터를 제거할까요?</span></strong>에서 <strong><span data-ui-label="chatV2.computers.removeConfirm">제거</span></strong>를 선택합니다.
+
+제거하면 이 Agent는 더 이상 그 컴퓨터를 쓸 수 없고 연결이 끊깁니다. 다시 쓰려면 처음부터 컴퓨터를 추가해야 합니다. 제거 기록은 감사 로그에 남습니다. 연결할 컴퓨터에서 ClawPod Node나 Tailscale을 지우는 일은 컴퓨터에서 직접 하세요.
+
+## 문제 해결
+
+| 증상 | 확인할 것 |
+| --- | --- |
+| <strong><span data-ui-label="chatV2.computers.add">컴퓨터 추가</span></strong>가 보이지 않음 | 컴퓨터 추가·제거 권한이 있는지 확인하세요. |
+| Tailscale 연결이 확인되지 않음 | 두 컴퓨터가 같은 Tailscale 네트워크에 로그인했는지 확인하고 <strong><span data-ui-label="chatV2.computers.recheck">로그인 상태 확인</span></strong>을 선택하세요. |
+| 기기 요청이 보이지 않음 | ClawPod Node에서 연결을 시작했는지, 연결 인증값이 만료되지 않았는지 확인하세요. |
+| 컴퓨터가 오프라인으로 표시됨 | 연결할 컴퓨터가 켜져 있고 ClawPod Node에서 연결이 시작됐는지 확인하세요. |
+| 이미 등록된 컴퓨터라는 안내 | 컴퓨터 목록에서 기존 연결의 상태를 확인하세요. |

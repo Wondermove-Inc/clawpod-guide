@@ -5,7 +5,7 @@ description: "Define an Agent role, response style, boundaries, and output crite
 
 # Write SOUL.md
 
-`SOUL.md` describes the Agent’s role, tone, and judgment. You can ask the Agent to edit and save it directly, or use **Agents → target Agent → Persona and instructions → Edit** in the Portal.
+`SOUL.md` describes the Agent’s role, tone, and judgment. You can ask the Agent to edit and save it directly, or edit it in the Portal under <strong><span data-ui-label="nav.agents">Agent</span> → target Agent → <span data-ui-label="adminV2.agents.detail.sections.persona.title">Persona and instructions</span></strong>.
 
 Include the role and tasks, language and tone, treatment of uncertainty, consistent output structure, and approval requirements for messages, file changes, and external services.
 
@@ -17,7 +17,7 @@ You can ask the Agent to read, edit, and save `SOUL.md` directly. Have it check 
 
 After editing, ask it to reread the file and confirm the saved changes. Check the tone and output format in a new conversation; an in-progress response is not retroactively changed.
 
-In environments that support direct editing, ordinary restarts preserve the workspace `SOUL.md`. A subsequent Portal save replaces the entire file with the saved content, so check the Agent's latest changes first. If a read-only error occurs, check the target Agent's environment and write permissions.
+In environments that support direct editing, ordinary restarts preserve the workspace `SOUL.md`. If you also edit it in the Portal after the Agent changed it, use the conflict notice shown on save and check the Agent's latest changes first. If a read-only error occurs, check the target Agent's environment and write permissions.
 
 ## Suggested format
 
@@ -52,17 +52,16 @@ Frontmatter can identify the role; the body carries the main behavioral instruct
 
 ## Edit in the Portal and verify
 
-1. Expand **Persona and instructions** and read the preview.
-2. Use <strong><span data-ui-label="common.edit">Edit</span></strong> to change only the required sections. The Portal editing limit is **100,000 characters**.
-3. Select <strong><span data-ui-label="common.save">Save</span></strong> and inspect the success message.
-4. Reopen the preview and check that Security Policy and Sub-Agent Delegation remain or have been added.
-5. Reread the saved file and verify behavior in a new conversation. If delivery is pending or a warning appears, check the Agent state and delivery result.
+1. Open <strong><span data-ui-label="nav.agents">Agent</span> → target Agent → <span data-ui-label="adminV2.agents.detail.sections.persona.title">Persona and instructions</span></strong>. The Agent must be running to view and edit the file.
+2. Choose `SOUL.md` in the <strong><span data-ui-label="adminV2.agents.fileListTitle">Files</span></strong> list and change only the required sections. The Portal editing limit is **100,000 characters**, and `SOUL.md` cannot be empty.
+3. Select <strong><span data-ui-label="common.save">Save</span></strong> and inspect the success message. To discard unsaved edits, select <strong><span data-ui-label="common.reset">Reset</span></strong>.
+4. Verify behavior in a new conversation. Saved content is used from the next response without a restart.
 
-Saving may preserve or add security/delegation instructions. In environments that support direct editing, saving only SOUL.md does not require a restart. Stopped Agents or failed deliveries may leave an update pending; older environments may still require a restart. Saving alone is not proof of runtime application. Removing security sections or permitting secret disclosure is not a supported setup method.
+If the Agent changed `SOUL.md` after you opened it, saving shows a conflict notice. Saving again replaces it with your text; resetting loads the Agent's current text. Removing security instructions or permitting secret disclosure is not a supported setup method. For the other files, see [Edit in the Portal](../guides/configure-agent-workspace-files.mdx#edit-in-the-portal).
 
 ## Draft with external AI
 
-The editor's AI editing action lets you choose Claude or ChatGPT. It sends the entire current `SOUL.md` and your edit request to that service in a new tab. Results are not saved automatically; review them and manually apply only the needed parts.
+The AI editing action in the Agent creation screen's SOUL.md editor lets you choose Claude or ChatGPT. It sends the entire current `SOUL.md` and your edit request to that service in a new tab. Results are not saved automatically; review them and manually apply only the needed parts.
 
 Do not use this if the document contains secrets, customer originals, personal data, or internal URLs that must not leave the organization. The external account's terms and retention policy apply; ClawPod does not control its processing or responses.
 

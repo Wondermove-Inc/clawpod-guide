@@ -10,6 +10,7 @@ Public user and Agent documentation.
 - [Find Portal menus and guides](./help/portal-feature-map.mdx)
 - [Create an account and sign in](./guides/start-account.mdx)
 - [Accept an organization invitation](./guides/accept-organization-invite.mdx)
+- [Use the ClawPod desktop app](./guides/use-desktop-app.mdx)
 - [Create your first Agent](./start/first-agent.mdx)
 - [What is an Agent?](./concepts/agent.mdx)
 
@@ -31,6 +32,7 @@ Public user and Agent documentation.
 - [File formats and Agent artifacts](./guides/file-formats-and-artifacts.mdx)
 - [Request browser and CLI tasks](./guides/use-browser-and-cli.mdx)
 - [View Agent Desktop and conversations](./guides/use-agent-desktop.mdx)
+- [Connect your computer to an Agent](./guides/connect-computers.mdx)
 - [Track Tasks and Milestones](./guides/use-tasks-and-milestones.mdx)
 - [Create and manage meeting minutes](./guides/use-meeting-minutes.mdx)
 
@@ -78,6 +80,7 @@ Public user and Agent documentation.
 - [Account and organization administration](./capabilities/governance-and-settings.mdx)
 - [Create organizations and manage members](./guides/manage-organization.mdx)
 - [Manage IAM, Policies, and roles](./guides/manage-iam.mdx)
+- [Set Agent guardrails](./guides/manage-guardrails.mdx)
 - [Manage tenant announcements](./guides/manage-announcements.mdx)
 - [Read and export Audit Log](./guides/use-audit-log.mdx)
 - [Review analytics and LLM costs](./guides/use-analytics.mdx)

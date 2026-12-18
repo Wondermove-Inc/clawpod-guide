@@ -5,13 +5,13 @@ description: "Scope and verify web navigation, downloads, commands, and file cha
 
 # Request browser and CLI tasks
 
-Browser control uses the full Agent image; CLI work uses full or lite images. Platform super administrators control image selection. Ordinary users receive an available full image by default; request an adjustment only if the created Agent uses lite or fails browser-readiness checks. `clawpod/agent-lite` has no Chromium, X11 Desktop, or VNC/noVNC and is unsuitable for GUI browser work.
+Browser and CLI work are available in both work environments. A <strong><span data-ui-label="adminV2.agents.environment.full.title">With computer</span></strong> Agent uses the browser and apps on its virtual desktop; a <strong><span data-ui-label="adminV2.agents.environment.lite.title">Without computer</span></strong> Agent works with web pages through a browser without a screen. Use With computer when you need to watch the work or use GUI apps. Choose the work environment [when creating the Agent](./create-agent.mdx#resources-and-secrets) and change it later in [Change the work environment](./manage-agent.mdx#change-the-work-environment).
 
-The `cli-anything` Skill is bundled in full and lite images and prepared at `/workspace/skills/cli-anything` during boot. For Skills needing a specific CLI package or external service, first configure the dependencies and credentials listed in `SKILL.md`.
+The `cli-anything` Skill is bundled in both work environments and prepared at `/workspace/skills/cli-anything` during boot. For Skills needing a specific CLI package or external service, first configure the dependencies and credentials listed in `SKILL.md`.
 
 ## Browser requests
 
-Browser tasks include opening pages, navigating, typing, clicking, snapshots, screenshots, uploads, and downloads. Full-image Agents use Playwright MCP for browser control and a desktop Skill for GUI desktop control. Include:
+Browser tasks include opening pages, navigating, typing, clicking, snapshots, screenshots, uploads, and downloads. The Agent controls pages with its built-in browser tool. With computer Agents also let you follow the work in the [Remote PC](./use-agent-desktop.mdx#desktop) view. Include:
 
 1. Target URL and business purpose.
 2. Whether the Agent may only read or also enter information and click.
