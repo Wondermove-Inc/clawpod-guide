@@ -1,60 +1,48 @@
 ---
-title: "Track Tasks and Milestones"
-description: "Use organization boards, comments, attachments, GitHub references, and CSV exports."
+title: "See an organization's goal and Agent work in Tasks"
+description: "See each organization's goal, what waits for your decision, what its Agents are doing and have finished, and ask for new work."
 ---
 
-# Track Tasks and Milestones
+# See an organization's goal and Agent work in Tasks
 
-Tasks tracks work by organization with grid and table views, Task details, organization statistics, Milestones, and CSV export.
+For each organization, Tasks shows **what it works toward**, **whether anything waits for your decision**, and **what its Agents are doing and have finished**. The cards are the ones Agents make on their own workboards. They change as the Agents work; nobody has to add or move them.
 
-## Open a board
+## Choose an organization
 
-1. Open <strong><span data-ui-label="nav.tasks">Tasks</span></strong> and choose an organization.
-2. Select grid or table view. Find Tasks using search and status, priority, and Milestone filters.
-3. Open a Task to inspect status, assignee, reporter, due date, activity, comments, attachments, and linked material.
+1. In **Admin**, open <strong><span data-ui-label="nav.tasks">Tasks</span></strong>.
+2. For each organization, see its goal, the Agent in charge, its Agents, and how many things wait for your decision. With many organizations, type a name in <strong><span data-ui-label="adminV2.organizationTasks.find">Find an organization</span></strong>.
+3. Select an organization. From the organization name at the top of its page you can switch to another one.
 
-Use activity and linked Rooms or events to identify the creating Agent or automation. Do not infer ownership or cause from the title alone.
+The list contains only organizations you can see.
 
-## Update status
+## What an organization's page shows
 
-Move a Task on the board or change its status in details. Before marking it Done, check completion criteria, outputs, and the Agent's final result. Multiple users may update a Task concurrently; record the reason for important transitions in comments or activity.
+| Section | Content |
+| --- | --- |
+| <strong><span data-ui-label="adminV2.organizations.goal.title">Goal</span></strong> | What the organization wants to achieve, the Agent in charge, and past goals. With permission, set and change the goal here. |
+| What you decide | Goal proposals, approval requests, and other things that wait for a person. Answer them here. The section is absent when there is nothing to decide. |
+| <strong><span data-ui-label="adminV2.organizationTasks.agents">Agents</span></strong> | What each Agent is doing now and whom it waits for. |
+| <strong><span data-ui-label="adminV2.organizationTasks.cards">Cards of this organization</span></strong> | All cards by <strong><span data-ui-label="adminV2.organizationTasks.flow">Flow</span></strong>, <strong><span data-ui-label="adminV2.organizationTasks.state">State</span></strong>, or <strong><span data-ui-label="adminV2.organizationTasks.byAgent">Agent</span></strong>. The first shows how earlier and later work lead to each other. |
+| Finished work | What was finished in the last seven days, by day, with the results. |
 
-## Comments and attachments
+Select a card to see the request, its <strong><span data-ui-label="adminV2.organizationTasks.result">Result</span></strong>, <strong><span data-ui-label="adminV2.organizationTasks.outputs">Outputs</span></strong>, comments, and the cards it waits for.
 
-Use comments for decisions, instructions to the owner, and blockers. Authors can edit or delete their own comments. Comments render Markdown and may create notifications.
+You need permission to view Agents to see their cards. Without it, the page shows the goal and what you decide.
 
-Drag files into attachments or select files to upload. Task and Milestone attachments allow **50 MB per file**; see [formats](./file-formats-and-artifacts.mdx). Download or delete files from the list. Before deletion, check references in comments and external work.
+## Ask for new work
 
-If attachments fail to load or access is denied, do not treat the empty list as proof that no files exist. Check the error and retry when available. Confirm uploads appear in the list and downloads complete.
+1. On the organization's page, select <strong><span data-ui-label="adminV2.organizationTasks.ask">Ask for work</span></strong>.
+2. Choose a Room with an Agent of the organization and write what you need.
+3. Select <strong><span data-ui-label="adminV2.organizationTasks.askOpen">Continue in the room</span></strong>. The Room opens with your text in the composer. Check it and send it yourself.
 
-## Link GitHub issues and pull requests
+The Agent takes the request and makes cards when the work needs them. To change or stop a card, tell the Agent in the Room. Tasks has no button to create or move a card.
 
-In Task details, select the link action in the **GitHub** area and enter:
+## When the page is not what you expect
 
-1. Repository owner.
-2. Repository name.
-3. Issue or pull request number.
-4. Reference type: Issue or Pull Request.
+- **Cards cannot be read:** cards of an Agent that is off or does not answer cannot be read. The other Agents' cards still appear. Check the [Agent status](./manage-agent.mdx).
+- **The same card appears in several organizations:** when an Agent belongs to several organizations and the card does not say which one it is for, all of them show it. The card details say why.
+- **There are no cards:** an Agent may not make a card for a short answer or a small job. Check the Room conversation.
 
-The Task shows the repository, number, type, and status saved at linking time. You can open or unlink the reference. This does not create, edit, merge, or synchronize the live state of GitHub issues or pull requests.
+## If you used Milestones, assignees, or CSV
 
-## Create a Milestone
-
-1. Select <strong><span data-ui-label="tasks.milestones.create">Create Milestone</span></strong> on the organization board.
-2. Enter name, description, start and due dates, assignee, reporter, and any attachments.
-3. After creation, select the Milestone in each Task's details to associate it.
-4. Check progress and the Done count.
-
-Removing a Task from a Milestone does not delete the Task. Check ownership and impact before changing or deleting a Milestone tied to a release or customer commitment.
-
-## Export CSV
-
-1. Apply search, status, priority, and Milestone filters.
-2. Confirm there are results; the export button is disabled when there are none. Choose <strong><span data-ui-label="tasks.export.csv">Export CSV</span></strong> in the toolbar.
-3. Check the downloaded organization, period, and row count.
-
-Exports contain organization operational data. Store them in approved locations and limit sharing.
-
-## Scope
-
-Internal relay of instructions to Agents and automatic escalation are not ordinary board controls. Do not assume Task, Milestone, comment, attachment, or GitHub-reference actions guarantee automatic execution.
+The earlier screen, where people added Tasks and moved their status by hand, is gone. Milestones, Task comments and attachments, GitHub links, and CSV export are no longer available. Links to the earlier screen lead to the list of organizations.

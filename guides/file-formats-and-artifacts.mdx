@@ -1,11 +1,11 @@
 ---
 title: 파일 형식과 Agent artifact
-description: Chat·Task 첨부의 허용 형식, 미리보기 제한, Agent가 만들 수 있는 결과물의 실제 경계를 설명합니다.
+description: Chat 첨부의 허용 형식, 미리보기 제한, Agent가 만들 수 있는 결과물의 실제 경계를 설명합니다.
 ---
 
 # 파일 형식과 Agent artifact
 
-“업로드할 수 있다”, “Portal에서 미리보기할 수 있다”, “Agent가 만들 수 있다”는 서로 다른 말입니다. 아래 표는 Chat·Task 첨부의 형식과 제한을 설명합니다.
+“업로드할 수 있다”, “Portal에서 미리보기할 수 있다”, “Agent가 만들 수 있다”는 서로 다른 말입니다. 아래 표는 Chat 첨부의 형식과 제한을 설명합니다.
 
 ## Chat 첨부: 업로드 가능 형식
 
@@ -24,10 +24,6 @@ Chat Room 첨부는 파일당 최대 **50 MiB**(화면 표기 50 MB)입니다. �
 `.env`와 `.env.production` 같은 환경 설정 파일명도 인식합니다. 업로드 형식으로 허용된다는 뜻이지 비밀값을 공유해도 된다는 뜻은 아닙니다. API key·비밀번호가 포함된 설정 파일은 값을 제거한 사본을 사용하고, 실제 비밀값은 [시크릿 안내](./handle-secrets.mdx)를 따르세요.
 
 지원 확장자는 대소문자를 구분하지 않으며, 브라우저가 MIME type을 비우거나 다르게 보내도 확장자에 맞춰 정규화합니다. 그 밖의 파일은 기존 허용 MIME type에 해당할 때 업로드될 수 있습니다. `.svg`, `.svgz`, `.js`, `.mjs`, `.cjs`, `.exe`, `.msi`, `.com`, `.bat`, `.cmd`, `.ps1`, `.sh`는 MIME type과 무관하게 차단합니다. 확장자 변경은 파일 변환이나 안전성 검증이 아닙니다.
-
-## Task·Milestone 첨부
-
-Task·Milestone은 파일당 최대 **50 MiB**이며 Chat의 확장된 형식 목록과 별도입니다. 기존 MIME 허용 목록인 JPEG·PNG·GIF·WebP·BMP, PDF·DOCX·XLSX·PPTX, TXT·CSV·Markdown, HWP·HWPX, ZIP을 사용합니다. Chat에서 허용하는 HTML·MP4·JSON·YAML 등의 추가 형식을 Task·Milestone에서도 지원한다고 해석하지 마세요.
 
 ## 미리보기와 다운로드의 경계
 
