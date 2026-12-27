@@ -33,7 +33,7 @@ Public user and Agent documentation.
 - [Request browser and CLI tasks](./guides/use-browser-and-cli.mdx)
 - [View Agent Desktop and conversations](./guides/use-agent-desktop.mdx)
 - [Connect your computer to an Agent](./guides/connect-computers.mdx)
-- [Track Tasks and Milestones](./guides/use-tasks-and-milestones.mdx)
+- [See an organization's goal and Agent work in Tasks](./guides/use-tasks-and-milestones.mdx)
 - [Create and manage meeting minutes](./guides/use-meeting-minutes.mdx)
 
 ## Create and configure Agents

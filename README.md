@@ -38,7 +38,7 @@ Agent라면 작업·설명 전에 [AGENTS.md](./AGENTS.md)를 먼저 읽어 현�
 - [Agent에게 Browser와 CLI 작업 요청하기](./guides/use-browser-and-cli.mdx)
 - [Agent Desktop과 대화 기록 보기](./guides/use-agent-desktop.mdx)
 - [내 컴퓨터를 Agent에 연결하기](./guides/connect-computers.mdx)
-- [Tasks와 Milestone으로 작업 추적](./guides/use-tasks-and-milestones.mdx)
+- [Tasks에서 조직의 목표와 Agent 업무 보기](./guides/use-tasks-and-milestones.mdx)
 - [회의록 만들기와 관리](./guides/use-meeting-minutes.mdx)
 
 ### Agent 만들기와 설정

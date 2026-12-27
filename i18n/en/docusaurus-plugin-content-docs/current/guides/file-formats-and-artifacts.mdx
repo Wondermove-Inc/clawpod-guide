@@ -25,10 +25,6 @@ Names such as `.env` and `.env.production` are recognized. Format support does n
 
 Supported extensions are case-insensitive and normalize the MIME type even when the browser supplies an empty or different type. Other filenames may be accepted through the legacy MIME allowlist. `.svg`, `.svgz`, `.js`, `.mjs`, `.cjs`, `.exe`, `.msi`, `.com`, `.bat`, `.cmd`, `.ps1`, and `.sh` are blocked regardless of their MIME type. Renaming an extension neither converts nor validates a file.
 
-## Task and Milestone attachments
-
-Task and Milestone attachments retain their separate legacy MIME allowlist and **50 MiB** limit: JPEG, PNG, GIF, WebP, BMP, PDF, DOCX, XLSX, PPTX, TXT, CSV, Markdown, HWP, HWPX, and ZIP. Chat's additional HTML, MP4, JSON, YAML, and other formats do not imply the same expansion for Tasks or Milestones.
-
 ## Preview boundaries
 
 - Text previews support stored MIME types `text/plain`, `text/csv`, and `text/markdown`. Files over 1 MiB show only their first 256 KiB.
