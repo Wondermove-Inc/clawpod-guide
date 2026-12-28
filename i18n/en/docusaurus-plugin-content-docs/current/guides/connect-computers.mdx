@@ -35,6 +35,8 @@ Select <strong><span data-ui-label="chatV2.computers.add">Add computer</span></s
 
 When <strong><span data-ui-label="chatV2.computers.done">Computer connected</span></strong> appears, check that the computer is online in the list. You can now ask the Agent in the chat room to work on that computer.
 
+The Agent uses a computer whose connection you approved without asking again when its work needs it, for example for files that are only there or when its cloud PC runs out of space. If a [guardrail](./manage-guardrails.mdx) requires an approval for controlling computers, it asks for that approval. It says with the result where the work ran. To stop this, [remove the computer](#remove-a-computer).
+
 :::warning
 The connection credential works only until the time shown on screen. If it expires, get a new one with <strong><span data-ui-label="chatV2.computers.renew">Replace connection credential</span></strong>. Never post the credential or URL in chat, screenshots, or documents.
 :::
